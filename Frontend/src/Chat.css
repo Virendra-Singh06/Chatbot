@@ -1,0 +1,355 @@
+.chats {
+    max-width: 700px;
+    overflow-y: scroll;
+    padding: 8rem;
+}
+
+.userDiv {
+    display: flex;
+    justify-content: flex-end;
+    font-size: 0.9rem;
+}
+
+
+.gptDiv {
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+.userMessage {
+    background-color: #323232;
+    padding: 10px 20px;
+    border-radius: 14px;
+    margin-left: 15rem;
+    max-width: 500px;
+    width: fit-content;
+}
+
+.hljs {
+    border-radius: 14px !important;
+}
+
+pre {
+    white-space: pre-wrap;
+}
+/* Markdown Table Styling */
+
+.gptDiv table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0;
+    display: block;
+    overflow-x: auto;
+}
+
+.gptDiv th,
+.gptDiv td {
+    border: 1px solid #555;
+    padding: 10px 14px;
+    text-align: left;
+}
+
+.gptDiv th {
+    background: #303030;
+    font-weight: 600;
+}
+
+.gptDiv tr:nth-child(even) {
+    background: #292929;
+}
+
+.gptDiv p {
+    line-height: 1.7;
+    margin: 12px 0;
+}
+
+.gptDiv h1,
+.gptDiv h2,
+.gptDiv h3 {
+    margin: 20px 0 12px;
+}
+
+.gptDiv pre {
+    overflow-x: auto;
+    padding: 16px;
+    border-radius: 10px;
+    margin: 14px 0;
+}
+/* ===== SHIRONI / SIGMAGPT WELCOME SCREEN ===== */
+
+.welcome-screen {
+    width: 100%;
+    max-width: 850px;
+    min-height: 65vh;
+    margin: auto;
+    padding: 35px 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    animation: welcomeFade 0.7s ease;
+}
+
+@keyframes welcomeFade {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.welcome-logo {
+    width: 65px;
+    height: 65px;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #6366f1, #a855f7);
+    box-shadow: 0 8px 30px rgba(99, 102, 241, 0.3);
+    margin-bottom: 25px;
+}
+
+.welcome-logo span {
+    font-size: 38px;
+    color: white;
+    font-weight: bold;
+}
+
+.welcome-screen h1 {
+    font-size: 36px;
+    color: white;
+    margin: 0 0 12px;
+    font-weight: 700;
+}
+
+.welcome-screen h1 span {
+    background: linear-gradient(90deg, #818cf8, #c084fc);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-colour:
+transparent;
+}
+
+.welcome-screen h2 {
+    font-size: 23px;
+    color: #d1d5db;
+    margin: 0 0 12px;
+    font-weight: 500;
+}
+
+.welcome-description {
+    color: #9296a5;
+    font-size: 14px;
+    margin-bottom: 35px;
+    line-height: 1.6;
+}
+
+.suggestion-grid {
+    width: 100%;
+    max-width: 650px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.suggestion-card {
+    position: relative;
+    min-height: 125px;
+    padding: 18px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    background: #242632;
+    border: 1px solid #373949;
+    border-radius: 15px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.suggestion-card:hover {
+    background: #303449;
+    border-color: #818cf8;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.suggestion-icon {
+    font-size: 24px;
+}
+
+.suggestion-title {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.suggestion-description {
+    font-size: 12px;
+    color: #a0a4b5;
+}
+
+.suggestion-arrow {
+    position: absolute;
+    right: 16px;
+    top: 16px;
+    color: #9296a5;
+    font-size: 18px;
+}
+
+.welcome-footer {
+    color: #777c8e;
+    font-size: 11px;
+    margin-top: 35px;
+    letter-spacing: 1px;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 600px) {
+    .welcome-screen {
+        padding: 25px 15px;
+        min-height: 60vh;
+    }
+
+    .welcome-screen h1 {
+        font-size: 27px;
+    }
+
+    .welcome-screen h2 {
+        font-size: 18px;
+    }
+
+    .suggestion-grid {
+        gap: 10px;
+    }
+
+    .suggestion-card {
+        min-height: 120px;
+        padding: 12px;
+    }
+
+    .suggestion-description {
+        font-size: 11px;
+    }
+}
+/* ===== COPY BUTTON ===== */
+
+.message-actions {
+    display: flex;
+    align-items: center;
+    margin-top: 12px;
+}
+
+.copy-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 11px;
+    border: 1px solid #414454;
+    border-radius: 8px;
+    background: transparent;
+    color: #a5a9b8;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.copy-button:hover {
+    background: #303449;
+    color: #ffffff;
+    border-color: #818cf8;
+}
+
+.copy-button i {
+    font-size: 13px;
+}
+
+.copy-button:active {
+    transform: scale(0.96);
+}
+/* ===== CODE BLOCK WITH COPY BUTTON ===== */
+
+.code-block-container {
+    width: 100%;
+    margin: 16px 0;
+    border: 1px solid #414454;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #171923;
+}
+
+.code-block-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    background: #252837;
+    border-bottom: 1px solid #414454;
+    color: #c5c8d5;
+    font-size: 12px;
+}
+
+.code-copy-button {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 10px;
+    background: transparent;
+    color: #c5c8d5;
+    border: 1px solid #55596b;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: 0.2s;
+}
+
+.code-copy-button:hover {
+    background: #393e52;
+    color: white;
+}
+
+.code-block-container pre {
+    margin: 0 !important;
+    border-radius: 0 !important;
+    padding: 16px !important;
+    overflow-x: auto;
+}
+
+.code-block-container pre code {
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* Complete answer copy button */
+
+.message-actions {
+    display: flex;
+    margin-top: 12px;
+}
+
+.copy-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 11px;
+    border: 1px solid #414454;
+    border-radius: 8px;
+    background: transparent;
+    color: #a5a9b8;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.copy-button:hover {
+    background: #303449;
+    color: #ffffff;
+    border-color: #818cf8;
+}
